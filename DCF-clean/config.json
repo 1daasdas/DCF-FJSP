@@ -1,0 +1,79 @@
+{
+  "data": {
+    "primary_training_scale": {
+      "jobs": 10,
+      "machines": 5
+    },
+    "additional_in_scale_training_scales": [
+      {
+        "jobs": 15,
+        "machines": 10
+      },
+      {
+        "jobs": 20,
+        "machines": 5
+      }
+    ],
+    "training_batch_size": 20,
+    "validation_directory": "data/validation/1005",
+    "validation_batch_size": 100
+  },
+  "generation": {
+    "operations_per_job_min_ratio": 0.8,
+    "operations_per_job_max_ratio": 1.2,
+    "eligible_machines_per_operation_min": 1,
+    "eligible_machines_per_operation_max": "all",
+    "processing_time_mean_min": 1,
+    "processing_time_mean_max": 20,
+    "processing_time_deviation": 0.2,
+    "refresh_interval": 20
+  },
+  "architecture": {
+    "dr_fa_enabled": true,
+    "dcc_enabled": true
+  },
+  "model": {
+    "operation_input_dim": 6,
+    "machine_input_dim": 3,
+    "operation_embedding_dim": 8,
+    "machine_embedding_dim": 8,
+    "encoder_hidden_dim": 128,
+    "high_level_hops": 2,
+    "low_level_hops": 2,
+    "actor_hidden_dim": 64,
+    "actor_layers": 3,
+    "critic_hidden_dim": 64,
+    "critic_layers": 3,
+    "context_dim": 32,
+    "context_score_hidden_dim": 64,
+    "context_score_layers": 2,
+    "difference_scale_initial_value": 10
+  },
+  "optimizer": {
+    "name": "Adam"
+  },
+  "ppo": {
+    "learning_rate": 0.0002,
+    "adam_betas": [
+      0.9,
+      0.999
+    ],
+    "discount_factor": 1.0,
+    "clip_ratio": 0.2,
+    "policy_loss_coefficient": 1.0,
+    "value_loss_coefficient": 0.5,
+    "entropy_coefficient": 0.01,
+    "update_epochs": 3,
+    "minibatch_size": 512
+  },
+  "training": {
+    "iterations": 1000,
+    "validation_interval": 10
+  },
+  "inference": {
+    "greedy": true,
+    "greedy_action_selection": "highest_probability_feasible_action",
+    "sampling_schedules_per_instance": 100,
+    "sampling_selection": "minimum_makespan"
+  }
+}
